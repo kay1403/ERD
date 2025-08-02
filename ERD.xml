@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2025-08-02T19:15:00.000Z" agent="5.0 (Windows)" etag="abc123" version="20.0.3" type="device">
+  <diagram id="ERD_Ecommerce" name="ERD E-Commerce Backend">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- User -->
+        <mxCell id="user" value="User" style="rounded=1;whiteSpace=wrap;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="140" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="user_fields" value="id (PK)
+username
+email
+password
+..." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=4;fontSize=12;" vertex="1" parent="user">
+          <mxGeometry x="10" y="25" width="120" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Category -->
+        <mxCell id="category" value="Category" style="rounded=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="40" width="140" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="category_fields" value="id (PK)
+name
+slug" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=4;fontSize=12;" vertex="1" parent="category">
+          <mxGeometry x="10" y="25" width="120" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Product -->
+        <mxCell id="product" value="Product" style="rounded=1;whiteSpace=wrap;fillColor=#D5E8FF;strokeColor=#4A6FA5;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="200" width="180" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="product_fields" value="id (PK)
+name
+description
+price
+stock
+image_url
+category_id (FK)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=4;fontSize=12;" vertex="1" parent="product">
+          <mxGeometry x="10" y="25" width="160" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Order -->
+        <mxCell id="order" value="Order" style="rounded=1;whiteSpace=wrap;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="180" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="order_fields" value="id (PK)
+user_id (FK)
+total_price
+status
+created_at
+updated_at" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=4;fontSize=12;" vertex="1" parent="order">
+          <mxGeometry x="10" y="25" width="160" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- OrderItem -->
+        <mxCell id="orderitem" value="OrderItem" style="rounded=1;whiteSpace=wrap;fillColor=#F8CECC;strokeColor=#B85450;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="240" width="180" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="orderitem_fields" value="id (PK)
+order_id (FK)
+product_id (FK)
+quantity
+price" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=4;fontSize=12;" vertex="1" parent="orderitem">
+          <mxGeometry x="10" y="25" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Relations -->
+
+        <!-- User to Order -->
+        <mxCell id="rel_user_order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82B366;endArrow=block;endFill=1;" edge="1" parent="1" source="user" target="order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label_user_order" value="1..* Orders" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontStyle=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="410" y="95" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Category to Product -->
+        <mxCell id="rel_category_product" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D79B00;endArrow=block;endFill=1;" edge="1" parent="1" source="category" target="product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label_category_product" value="1..* Products" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontStyle=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="180" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Order to OrderItem -->
+        <mxCell id="rel_order_orderitem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D6B656;endArrow=block;endFill=1;" edge="1" parent="1" source="order" target="orderitem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label_order_orderitem" value="1..* OrderItems" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontStyle=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="190" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Product to OrderItem -->
+        <mxCell id="rel_product_orderitem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A6FA5;endArrow=block;endFill=1;" edge="1" parent="1" source="product" target="orderitem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label_product_orderitem" value="1..*" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontStyle=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="280" width="40" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
